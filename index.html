@@ -457,6 +457,224 @@ body{
 .res-row .la{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;}
 .res-row .rn{font-weight:600;font-size:14.5px;}
 .res-row .rpts{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:800;color:var(--gold);font-size:14px;}
+
+/* ===== новое: плитки «Тренажёр / Колесо», новости, тренажёр, колесо ===== */
+.fun-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.fun{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background:var(--surface2);padding:16px 15px 15px;cursor:pointer;min-height:118px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);transition:transform .16s cubic-bezier(.3,.9,.3,1);}
+.fun:active{transform:scale(.97);}
+.fun .fi{position:absolute;top:12px;right:12px;font-size:34px;line-height:1;opacity:.95;}
+.fun .ft{font-size:16px;font-weight:800;letter-spacing:-.2px;}
+.fun .fs{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.3;}
+.fun.wheel{background:radial-gradient(120% 90% at 100% 0%,rgba(var(--gold-rgb),.22),transparent 60%),var(--surface2);}
+.fun.train{background:radial-gradient(120% 90% at 100% 0%,rgba(var(--accent-rgb),.22),transparent 60%),var(--surface2);}
+.fun .badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:800;letter-spacing:.6px;border-radius:20px;padding:4px 9px;background:rgba(var(--gold-rgb),.18);border:1px solid rgba(var(--gold-rgb),.45);color:var(--gold);}
+
+.news{border-radius:18px;border:1px solid var(--line);background:var(--surface2);padding:15px 16px;margin-bottom:10px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);}
+.news.unread{border-color:rgba(var(--accent-rgb),.4);box-shadow:0 0 0 1px rgba(var(--accent-rgb),.12) inset;}
+.news .nt{font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
+.news .nd{font-size:11.5px;color:var(--muted2);margin-top:8px;display:flex;align-items:center;gap:7px;}
+.news .nd .new{color:var(--crimson);font-weight:700;}
+.notify-ask{display:flex;align-items:center;gap:12px;border-radius:16px;border:1px dashed rgba(var(--accent-rgb),.4);padding:12px 14px;margin-bottom:10px;font-size:13px;color:var(--muted);}
+.notify-ask b{color:var(--txt);}
+.notify-ask button{margin-left:auto;flex-shrink:0;border:none;border-radius:11px;padding:9px 13px;font-weight:700;font-size:13px;background:linear-gradient(180deg,#41dda7,#20b888);color:#04211a;cursor:pointer;font-family:inherit;}
+
+/* игральные карты */
+.pc{width:52px;height:74px;border-radius:9px;background:linear-gradient(180deg,#ffffff,#eef1ef);color:#151515;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.8),inset 0 0 0 1px rgba(0,0,0,.08);font-weight:800;line-height:1;position:relative;flex-shrink:0;}
+.pc .r{font-size:24px;letter-spacing:-1px;}
+.pc .s{font-size:22px;margin-top:3px;}
+.pc.red{color:#d3263a;}
+.pc.sm{width:40px;height:57px;border-radius:7px;}
+.pc.sm .r{font-size:18px;} .pc.sm .s{font-size:16px;margin-top:2px;}
+.pc.back{background:repeating-linear-gradient(45deg,#155c45 0 6px,#0f4635 6px 12px);box-shadow:0 8px 18px -8px rgba(0,0,0,.8),inset 0 0 0 2px rgba(255,255,255,.5);}
+.cards{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;}
+
+/* тренажёр */
+.tr-top{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;font-weight:700;}
+.tr-top .sc{color:var(--crimson);} .tr-top .st{color:var(--gold);}
+.tr-cats{display:flex;gap:7px;overflow-x:auto;padding:14px 16px 4px;scrollbar-width:none;}
+.tr-cats::-webkit-scrollbar{display:none;}
+.tr-cat{flex-shrink:0;border:1px solid var(--line2);border-radius:20px;padding:8px 13px;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--surface);cursor:pointer;}
+.tr-cat.on{color:#04211a;background:var(--crimson);border-color:var(--crimson);}
+.felt{margin:14px 16px 0;border-radius:24px;padding:18px 14px 20px;position:relative;overflow:hidden;
+  background:radial-gradient(110% 80% at 50% 0%,#1b7a58 0%,#0f4d38 55%,#0a3426 100%);border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 0 40px rgba(0,0,0,.35),var(--shadow);}
+.felt .fk{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.6);text-align:center;margin-bottom:8px;font-weight:700;}
+.felt .zone+.zone{margin-top:16px;}
+.felt .facts{display:flex;justify-content:center;gap:8px;margin-bottom:16px;flex-wrap:wrap;}
+.felt .fact{background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:6px 11px;font-size:12px;font-weight:700;}
+.felt .fact span{color:rgba(255,255,255,.55);font-weight:600;margin-right:5px;}
+.tr-q{padding:16px 20px 0;}
+.tr-q .story{font-size:15px;line-height:1.5;}
+.tr-q .ask{font-size:13px;color:var(--muted);margin-top:8px;}
+.tr-opts{display:grid;gap:9px;padding:14px 20px 0;}
+.tr-opt{border:1px solid var(--line2);background:var(--surface2);color:var(--txt);border-radius:15px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center;transition:transform .12s,background .15s,border-color .15s;}
+.tr-opt:active{transform:scale(.98);}
+.tr-opt.yes{background:rgba(var(--accent-rgb),.18);border-color:var(--crimson);color:#9ff3d0;}
+.tr-opt.no{background:rgba(224,97,109,.15);border-color:rgba(224,97,109,.6);color:#f3a7ae;}
+.tr-opt.dim{opacity:.45;}
+.tr-why{margin:14px 20px 0;border-radius:16px;padding:15px 16px;font-size:14px;line-height:1.55;background:var(--surface);border:1px solid var(--line);animation:fade .3s ease;}
+.tr-why .vh{font-weight:800;font-size:15px;margin-bottom:6px;}
+.tr-why .vh.yes{color:var(--crimson);} .tr-why .vh.no{color:#f3a7ae;}
+.tr-next{margin:14px 20px 0;width:calc(100% - 40px);}
+.tr-done{text-align:center;padding:40px 24px;}
+.tr-done .big{font-size:52px;font-weight:800;color:var(--gold);letter-spacing:-1px;}
+
+/* колесо */
+.wh-wrap{position:relative;width:min(86vw,340px);height:min(86vw,340px);margin:26px auto 0;}
+.wh-wrap svg.wh{width:100%;height:100%;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.55));}
+.wh-rot{transform-origin:50% 50%;transition:transform 5.2s cubic-bezier(.12,.75,.12,1);}
+.wh-ptr{position:absolute;left:50%;top:-10px;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--gold);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6));z-index:2;}
+.wh-hub{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#173f30,#08150f);border:3px solid var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.6);}
+.wh-btn{display:block;margin:26px auto 0;width:calc(100% - 40px);}
+.wh-btn:disabled{opacity:.5;}
+.wh-cd{text-align:center;color:var(--muted);font-size:13.5px;margin-top:12px;}
+.wh-cd b{color:var(--txt);font-variant-numeric:tabular-nums;}
+.wh-win{text-align:center;padding:10px 0 4px;}
+.wh-win .wi{font-size:54px;}
+.wh-win .wl{font-size:24px;font-weight:800;color:var(--gold);margin-top:10px;letter-spacing:-.4px;}
+.wh-win .wt{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.5;}
+.prize-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);}
+.prize-row .pn{font-weight:700;font-size:14.5px;}
+.prize-row .pd{font-size:12px;color:var(--muted2);margin-top:2px;}
+.prize-row .ps{margin-left:auto;font-size:11px;font-weight:800;letter-spacing:.5px;border-radius:20px;padding:5px 10px;white-space:nowrap;}
+.prize-row .ps.wait{color:var(--gold);background:rgba(var(--gold-rgb),.14);border:1px solid rgba(var(--gold-rgb),.35);}
+.prize-row .ps.used{color:var(--muted2);background:rgba(255,255,255,.05);border:1px solid var(--line);}
+.btn.em{background:linear-gradient(180deg,#41dda7,#20b888);color:#04211a;box-shadow:0 8px 20px -8px rgba(52,210,155,.6);}
+
+/* =====================================================================
+   ДИЗАЙН v2: чище и спокойнее. Слой поверх старых стилей — чтобы откатить,
+   достаточно удалить этот блок.
+   ===================================================================== */
+:root{
+  --surface:rgba(255,255,255,.035);
+  --surface2:rgba(255,255,255,.05);
+  --surface3:rgba(255,255,255,.08);
+  --line:rgba(255,255,255,.07);
+  --line2:rgba(255,255,255,.12);
+  --shadow:0 12px 32px -22px rgba(0,0,0,.9);
+}
+.suitgrid{display:none;}
+.app{background:radial-gradient(100% 38% at 50% -6%, #124a36 0%, transparent 60%),linear-gradient(180deg,#09180f 0%,#07130d 50%,#050e0a 100%);}
+.app::before{opacity:.45;} .app::after{opacity:.35;}
+.grain{opacity:.35;}
+/* единые плоские поверхности без «стекла» и внутренних бликов */
+.plate,.pcard,.qr,.stat,.acard,.gcard,.myrank,.tcard,.fun,.news{box-shadow:var(--shadow) !important;}
+.plate,.pcard,.tcard,.qr,.stat,.acard,.gcard,.myrank,.tabs,.htab,.fun,.news{backdrop-filter:none;-webkit-backdrop-filter:none;}
+.screen{padding:8px 18px 118px;}
+.h1{font-size:28px;font-weight:800;letter-spacing:-.6px;margin:18px 2px 18px;}
+.eyebrow{font-size:12px;letter-spacing:.2px;text-transform:none;color:var(--muted);font-weight:700;margin:28px 2px 12px;}
+.eyebrow .dot{display:none;}
+.eyebrow .all{font-weight:600;}
+.tabs{background:rgba(255,255,255,.04);border-color:transparent;border-radius:14px;padding:3px;}
+.tab{border-radius:11px;padding:10px 6px;}
+.tab.on{background:rgba(255,255,255,.09);box-shadow:none;}
+
+/* компактная шапка главной */
+.topbar{display:flex;align-items:center;gap:10px;padding:16px 2px 18px;}
+.topbar .tb-name{font-size:20px;font-weight:800;letter-spacing:-.3px;}
+.topbar .tb-bell{margin-left:auto;width:40px;height:40px;border-radius:13px;background:var(--surface2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;cursor:pointer;}
+.topbar .tb-bell svg{width:20px;height:20px;stroke:var(--txt);fill:none;stroke-width:1.7;}
+.topbar .tb-bell .bd{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--crimson);box-shadow:0 0 0 2px #0a1a12;}
+.plate{border-radius:20px;padding:14px 16px;}
+.plate .name{font-size:17px;}
+
+/* плитки */
+.fun{min-height:132px;padding:14px;border-radius:20px;justify-content:space-between;background:var(--surface2);}
+.fun.wheel,.fun.train{background:var(--surface2);}
+.fun .ficon{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;}
+.fun .ficon svg{width:22px;height:22px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.fun.train .ficon{background:rgba(var(--accent-rgb),.12);} .fun.train .ficon svg{stroke:var(--crimson);}
+.fun.wheel .ficon{background:rgba(var(--gold-rgb),.12);} .fun.wheel .ficon svg{stroke:var(--gold);}
+.fun .ft{font-size:15.5px;margin-top:14px;}
+.fun .fs{font-size:12px;color:var(--muted2);}
+.fun .badge{top:16px;left:auto;right:14px;background:none;border:none;padding:0;font-size:11px;letter-spacing:0;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:6px;}
+.fun .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(var(--gold-rgb),.15);animation:pulse 1.8s infinite;}
+
+/* новости */
+.news{background:var(--surface2);border-radius:18px;}
+.news.unread{border-color:rgba(var(--accent-rgb),.28);box-shadow:none !important;}
+.notify-ask{border-style:solid;border-color:var(--line);background:var(--surface);}
+.notify-ask .ni{width:36px;height:36px;border-radius:11px;background:rgba(var(--accent-rgb),.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.notify-ask .ni svg{width:18px;height:18px;stroke:var(--crimson);fill:none;stroke-width:1.8;}
+
+/* карточка турнира: заголовок не наезжает на статус, подзаголовок тише */
+.tcard{border-radius:22px;}
+.tcard .banner{height:196px;}
+.banner .top{justify-content:flex-start;left:18px;top:16px;}
+.banner .ttl{top:56px;left:18px;right:18px;}
+.banner .ttl .n{font-size:28px;line-height:1.02;letter-spacing:-.6px;}
+.banner .ttl .s{font-style:normal;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:8px;}
+.banner .suits b{color:rgba(255,255,255,.03);}
+.pin{font-size:10.5px;padding:5px 10px;}
+.chip{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.08);backdrop-filter:none;}
+.cta{border-radius:14px;}
+.cta.reg{box-shadow:none;}
+
+/* нижнее меню */
+.nav{background:rgba(14,30,23,.86);border-color:var(--line);box-shadow:0 18px 40px -16px rgba(0,0,0,.9);}
+.nav-ind{background:rgba(var(--accent-rgb),.12);box-shadow:none;}
+
+/* ---------- игральные карты v2 ---------- */
+.pc{width:58px;height:82px;border-radius:9px;display:block;position:relative;flex-shrink:0;
+  background:linear-gradient(160deg,#ffffff 0%,#f4f1ea 100%);color:#16181a;
+  box-shadow:0 10px 22px -10px rgba(0,0,0,.85),0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.12);
+  animation:deal .5s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(var(--i,0) * 90ms);transform-style:preserve-3d;}
+.pc.red{color:#c8202f;}
+.pc .ix{position:absolute;left:6px;top:5px;display:flex;flex-direction:column;align-items:center;line-height:.95;font-weight:800;}
+.pc .ix b{font-size:17px;letter-spacing:-1px;} .pc .ix i{font-style:normal;font-size:12px;}
+.pc .ix.br{left:auto;top:auto;right:6px;bottom:5px;transform:rotate(180deg);}
+.pc .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;}
+.pc.face .pip{font-size:26px;}
+.pc.face .pip::before{content:"";position:absolute;inset:17px 13px;border-radius:5px;border:1px solid currentColor;opacity:.22;}
+.pc.sm{width:46px;height:65px;border-radius:7px;}
+.pc.sm .ix{left:4px;top:4px;} .pc.sm .ix b{font-size:13.5px;} .pc.sm .ix i{font-size:10px;}
+.pc.sm .ix.br{display:none;}
+.pc.sm .pip{font-size:23px;padding-top:6px;} .pc.sm.face .pip::before{inset:15px 9px 8px;}
+.pc.back{background:radial-gradient(circle at 50% 50%,#1b6b50,#0d3c2c);box-shadow:0 10px 22px -10px rgba(0,0,0,.85),inset 0 0 0 3px #f4f1ea,inset 0 0 0 4px rgba(0,0,0,.2);}
+@keyframes deal{0%{opacity:0;transform:translateY(-18px) rotateY(90deg) scale(.9);}60%{opacity:1;}100%{opacity:1;transform:none;}}
+.cards{gap:6px;}
+.felt{margin:12px 16px 0;border-radius:28px;padding:16px 12px 20px;
+  background:radial-gradient(120% 90% at 50% 10%,#17714f 0%,#0e4a35 55%,#0a3527 100%);
+  border:none;box-shadow:0 0 0 6px #0b241b,0 0 0 7px rgba(var(--gold-rgb),.35),0 24px 40px -24px #000,inset 0 0 50px rgba(0,0,0,.35);}
+.felt .fk{font-size:10px;letter-spacing:1.4px;color:rgba(255,255,255,.5);}
+.felt .fact{background:rgba(0,0,0,.22);border:none;font-size:12px;}
+.tr-top{gap:6px;}
+.tr-top .pill{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:5px 9px;border-radius:20px;background:var(--surface2);}
+.tr-top .pill svg{width:13px;height:13px;fill:none;stroke-width:2.2;stroke:currentColor;}
+.tr-cat{background:transparent;border-color:var(--line2);}
+.tr-cat.on{background:var(--txt);border-color:var(--txt);color:#07130d;}
+.tr-opt{background:var(--surface2);border-color:var(--line);}
+.tr-why{background:var(--surface);}
+
+/* ---------- колесо v2 ---------- */
+.wh-stage{position:relative;padding-top:6px;}
+.wh-stage::before{content:"";position:absolute;left:50%;top:52%;width:120%;height:90%;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,rgba(var(--gold-rgb),.16),transparent 70%);pointer-events:none;}
+.wh-wrap{width:min(88vw,350px);height:min(88vw,350px);margin:22px auto 0;}
+.wh-rotor{width:100%;height:100%;will-change:transform;}
+.wh-ptr{top:-14px;width:34px;height:46px;border:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.55));transform:translateX(-50%);transform-origin:50% 22%;}
+.wh-ptr svg{width:100%;height:100%;display:block;}
+.wh-ptr.tick{animation:ptick .14s ease-out;}
+@keyframes ptick{0%{transform:translateX(-50%) rotate(0)}40%{transform:translateX(-50%) rotate(-16deg)}100%{transform:translateX(-50%) rotate(0)}}
+.wh-hub{width:70px;height:70px;margin:-35px 0 0 -35px;border:none;
+  background:radial-gradient(circle at 35% 30%,#fff3c7 0%,#e7c977 30%,#a8853b 75%,#7a5e22 100%);box-shadow:0 8px 20px rgba(0,0,0,.6),inset 0 -3px 6px rgba(0,0,0,.25);}
+.wh-hub .in{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#174535,#07140e);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 2px 6px rgba(0,0,0,.6);}
+.bulb{animation:bulb 1.2s steps(1) infinite;}
+.bulb.b{animation-delay:.6s;}
+.spinning .bulb{animation-duration:.24s;}
+.spinning .bulb.b{animation-delay:.12s;}
+@keyframes bulb{0%{fill:#fff6d6;filter:url(#bglow)}50%{fill:#8a6a2a;filter:none}}
+.seg-win{animation:segwin .9s ease-in-out 3;}
+@keyframes segwin{50%{opacity:.45}}
+.prize-row .pico{width:40px;height:40px;border-radius:12px;background:rgba(var(--gold-rgb),.12);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.prize-row .pico svg{width:20px;height:20px;stroke:var(--gold);fill:none;stroke-width:1.7;}
+.prize-row.used .pico{background:var(--surface2);} .prize-row.used .pico svg{stroke:var(--muted2);}
+.wh-win .wbig{width:84px;height:84px;margin:0 auto;border-radius:26px;display:flex;align-items:center;justify-content:center;background:rgba(var(--gold-rgb),.14);animation:pop .5s cubic-bezier(.3,1.6,.5,1);}
+.wh-win .wbig svg{width:42px;height:42px;stroke:var(--gold);fill:none;stroke-width:1.6;}
+.wh-win .wbig.empty{background:var(--surface2);} .wh-win .wbig.empty svg{stroke:var(--muted);}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden;}
+.confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards;}
+@keyframes fall{to{transform:translate3d(var(--dx),110vh,0) rotate(var(--r));}}
 </style>
 </head>
 <body>
@@ -887,7 +1105,7 @@ function TCard({t, live, done, onReg, onWatch, onResults, onOpen}){
           </div>
         : t.myStatus==="wait"
         ? <div className="cta watch" onClick={e=>{e.stopPropagation();haptic();onReg(t);}}>
-            ⏳ В очереди{t.myPlace?` · ${t.myPlace}-й`:""}
+            В очереди{t.myPlace?` · ${t.myPlace}-й`:""}
           </div>
         : <div className="cta reg" onClick={e=>{e.stopPropagation();haptic("medium");onReg(t);}}>
             {t.full ? `В лист ожидания${t.waiting?` · ${t.waiting} в очереди`:""}` : "Записаться"}
@@ -946,14 +1164,18 @@ function TournamentDetails({tour,card,players,onClose,onReg,onWatch,onResults}){
   );
 }
 
-function Home({live, open, onReg, onWatch, onOpen, go}){
+function Home({live, open, onReg, onWatch, onOpen, go, extras}){
   const homePts=useCountUp(ME.pts,1100);
+  const x=extras||{};
+  const latest=(x.news||[])[0];
   return (
     <div className="screen">
-      <div className="brand">
-        <Logo size={54} color="#eef5f1"/>
-        <div className="mark">Paradise</div>
-        <div className="brand-line"></div>
+      <div className="topbar">
+        <Logo size={26} color="#34d29b"/>
+        <div className="tb-name">Paradise</div>
+        <div className="tb-bell" onClick={()=>x.openNews&&x.openNews()} aria-label="Новости">
+          {UI.bell}{x.unread>0 && <span className="bd"></span>}
+        </div>
       </div>
       <div className="plate" style={{cursor:"pointer"}} onClick={()=>{haptic();go("rate");}}>
         <div className="mering"><div className="ava" style={{width:52,height:52}}><MeAva/></div></div>
@@ -965,6 +1187,28 @@ function Home({live, open, onReg, onWatch, onOpen, go}){
         <div className="pts"><span className="coin"></span>{homePts}</div>
         <span className="chev">›</span>
       </div>
+
+      <div className="fun-row">
+        <div className="fun train" onClick={()=>{haptic();x.openTrainer&&x.openTrainer();}}>
+          <div className="ficon">{UI.cards}</div>
+          <div><div className="ft">Тренажёр</div>
+          <div className="fs">Как бы вы сыграли эту раздачу?</div></div>
+        </div>
+        <div className="fun wheel" onClick={()=>{haptic();x.openWheel&&x.openWheel();}}>
+          {x.wheelReady && <div className="badge">Доступно</div>}
+          <div className="ficon">{UI.wheel}</div>
+          <div><div className="ft">Колесо фортуны</div>
+          <div className="fs">Фишки, ребай и другие призы</div></div>
+        </div>
+      </div>
+
+      {(latest || x.askNotify) && <>
+        <div className="eyebrow"><span className="dot"></span>Новости клуба
+          {(x.news||[]).length>0 && <span className="all" onClick={()=>x.openNews&&x.openNews()}>Все{x.unread?` (${x.unread})`:""} →</span>}
+        </div>
+        {x.askNotify && <div className="notify-ask"><div className="ni">{UI.bell}</div><div><b>Новости в Telegram</b><br/>Разрешите боту присылать объявления</div><button onClick={x.askNotify}>Включить</button></div>}
+        {latest && <div onClick={()=>x.openNews&&x.openNews()} style={{cursor:"pointer"}}><NewsCard n={latest} unread={(latest.ts||0)>(x.seen||0)}/></div>}
+      </>}
 
       {live && <>
         <div className="eyebrow"><span className="dot"></span>Идёт сейчас<span className="all" onClick={()=>go("tour")}>Все →</span></div>
@@ -1604,6 +1848,476 @@ function LiveSheet({data,onClose}){
   );
 }
 
+/* =====================================================================
+   НОВОЕ: тренажёр раздач, колесо фортуны, новости клуба
+   ===================================================================== */
+
+/* ---------- мелкие помощники ---------- */
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const shuffle=(a)=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const notifyHaptic=(t)=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.notificationOccurred(t);}catch(e){}};
+const fmtDT=(ts)=>{const d=new Date(ts);if(isNaN(d.getTime()))return "";return `${d.getDate()} ${MONTHS[d.getMonth()]}, ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
+const asList=(v)=>!v?[]:(Array.isArray(v)?v.filter(Boolean):Object.entries(v).map(([id,x])=>({id,...x})));
+
+/* Подписка на любой узел базы (колесо, новости). Возвращает функцию отписки. */
+const club={
+  listen(path,cb,opts){
+    if(!FB_ON){ cb(null); return ()=>{}; }
+    let ref=_db.ref(path); if(opts&&opts.last) ref=ref.limitToLast(opts.last);
+    let off=false;
+    authReady.then(()=>{ if(off) return;
+      ref.on("value",s=>cb(s.val()),e=>{console.warn("Нет доступа к "+path+":",e.message);cb(null);}); });
+    return ()=>{off=true;ref.off();};
+  },
+  /* Прокрутка колеса: одним запросом пишем время прокрутки и выигрыш.
+     Правила базы пропустят это, только если с прошлой прокрутки прошло
+     достаточно времени, поэтому крутить чаще, чем задано в админке, нельзя. */
+  spin(pid,prize){
+    const TS=firebase.database.ServerValue.TIMESTAMP;
+    const key=_db.ref("wheel/spins/"+pid).push().key;
+    const upd={};
+    upd["wheel/last/"+pid]=TS;
+    upd["wheel/spins/"+pid+"/"+key]={prize:prize.id||"",label:prize.label||"",icon:prize.icon||"",empty:!!prize.empty,ts:TS,used:false};
+    return store._retryAfterBind(pid,()=>_db.ref().update(upd)).then(()=>key);
+  }
+};
+
+/* ---------- иконки в одном стиле (линия 1.7) ---------- */
+const UI={
+  bell:<svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 004 0"/></svg>,
+  cards:<svg viewBox="0 0 24 24"><rect x="3.5" y="6" width="10" height="14" rx="2" transform="rotate(-10 8.5 13)"/><rect x="10" y="4" width="10" height="14" rx="2" transform="rotate(8 15 11)"/></svg>,
+  wheel:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5V10M12 14v6.5M3.5 12H10M14 12h6.5M6 6l4.6 4.6M13.4 13.4L18 18M18 6l-4.6 4.6M10.6 13.4L6 18"/></svg>,
+  gift:<svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="9" width="17" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11"/><path d="M12 9C10.5 5.5 7 5 7 7.2 7 9 12 9 12 9zM12 9c1.5-3.5 5-4 5-1.8C17 9 12 9 12 9z"/></svg>,
+  clover:<svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M12 12c-4-1-5-6-2-6.5S12 8 12 12zm0 0c1-4 6-5 6.5-2S16 12 12 12zm0 0c4 1 5 6 2 6.5S12 16 12 12zm0 0c-1 4-6 5-6.5 2S8 12 12 12z"/><path d="M12 12c1 3 2 6 4.5 8.5"/></svg>,
+  check:<svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>,
+  flame:<svg viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round"><path d="M12 21c-4 0-6.5-2.7-6.5-6.2 0-3.6 3-5.6 3.5-9.3 2.6 1.5 3.8 3.7 3.8 5.6 1-.7 1.6-1.9 1.7-3 2.4 1.9 4 4.3 4 6.8 0 3.5-2.5 6.1-6.5 6.1z"/></svg>,
+};
+
+/* ---------- игральная карта ---------- */
+const SUIT={s:"♠",h:"♥",d:"♦",c:"♣"};
+function PCard({c,sm,i=0}){
+  if(!c) return <div className={"pc back"+(sm?" sm":"")} style={{"--i":i}}></div>;
+  const r=c[0]==="T"?"10":c[0], s=c[1], face="JQK".indexOf(c[0])>=0;
+  return (
+    <div className={"pc"+(s==="h"||s==="d"?" red":"")+(sm?" sm":"")+(face?" face":"")} style={{"--i":i}}>
+      <div className="ix"><b>{r}</b><i>{SUIT[s]}</i></div>
+      <div className="pip">{SUIT[s]}</div>
+      <div className="ix br"><b>{r}</b><i>{SUIT[s]}</i></div>
+    </div>
+  );
+}
+
+/* ---------- раздачи для тренажёра ----------
+   Турнирные ситуации, 9 человек за столом, стек в больших блайндах (BB).
+   Чтобы добавить свою раздачу — допишите объект по образцу:
+   cat — раздел, pos — позиция, stack — стек в BB, hero — ваши карты,
+   board — карты на столе, villain — карты соперника (для «Кто выиграл?»),
+   text — ситуация, opts — варианты ответа, ok — номер верного (с нуля), why — объяснение. */
+const TRAIN=[
+  /* --- Олл-ин или фолд (короткий стек) --- */
+  {cat:"Олл-ин или фолд",pos:"SB",stack:10,hero:["Kh","7c"],
+   text:"Все сбросили до вас. Остались только вы и большой блайнд.",opts:["Фолд","Олл-ин"],ok:1,
+   why:"С 10 BB на малом блайнде против одного игрока олл-ин делается очень широко: любой король сюда входит. Часто вы просто забираете блайнды и анте без борьбы, а если вас уравняют, у K7 всё равно неплохие шансы."},
+  {cat:"Олл-ин или фолд",pos:"UTG",stack:8,hero:["Qd","8c"],
+   text:"Вы первый, кто действует. За вами ещё 8 игроков.",opts:["Фолд","Олл-ин"],ok:0,
+   why:"С первой позиции за вами слишком много соперников: шанс нарваться на сильную руку высокий. Даже с 8 BB отсюда идут в олл-ин только с сильными руками (пары, сильные тузы, бродвеи). Q8 разномастные сюда не входят."},
+  {cat:"Олл-ин или фолд",pos:"BTN",stack:10,hero:["5s","5d"],
+   text:"Все сбросили до вас на баттоне.",opts:["Фолд","Олл-ин"],ok:1,
+   why:"Любая пара с 10 BB на баттоне — уверенный олл-ин. Против двух блайндов у вас либо фолд-эквити, либо примерно 50/50 против двух старших карт."},
+  {cat:"Олл-ин или фолд",pos:"BB",stack:12,hero:["As","5c"],
+   text:"Малый блайнд идёт олл-ин на 10 BB. Больше никого нет.",opts:["Фолд","Колл"],ok:1,
+   why:"Малый блайнд в такой ситуации пушит очень широко, а вы уже вложили большой блайнд. Любой туз здесь — колл: против типичного диапазона SB у A5 больше половины шансов."},
+  {cat:"Олл-ин или фолд",pos:"BTN",stack:6,hero:["Js","8s"],
+   text:"Все сбросили до вас. Стек тает — 6 BB.",opts:["Фолд","Олл-ин"],ok:1,
+   why:"С 6 BB нельзя ждать идеальной руки: блайнды съедят стек. На баттоне против двух блайндов J8 одномастные — хороший олл-ин. Ждать дальше хуже, чем рискнуть сейчас."},
+  {cat:"Олл-ин или фолд",pos:"BB",stack:10,hero:["Kc","Jd"],
+   text:"Баттон идёт олл-ин на 10 BB, малый блайнд сбросил.",opts:["Фолд","Колл"],ok:1,
+   why:"Баттон с 10 BB пушит примерно 40% рук. KJ против такого диапазона в плюсе, а вы уже вложили блайнд. Это колл."},
+
+  /* --- Префлоп (обычный стек) --- */
+  {cat:"Префлоп",pos:"UTG",stack:40,hero:["Jh","9c"],
+   text:"Вы первый, кто действует. Стек 40 BB.",opts:["Фолд","Колл (лимп)","Рейз"],ok:0,
+   why:"J9 разномастные с первой позиции — слабая рука: за вами 8 игроков, и вы будете играть без позиции. Лимп тоже плох: приглашает всех в банк. Правильно сбросить."},
+  {cat:"Префлоп",pos:"BTN",stack:30,hero:["Ad","8c"],
+   text:"Все сбросили до вас на баттоне.",opts:["Фолд","Колл (лимп)","Рейз"],ok:2,
+   why:"На баттоне против двух блайндов A8 — уверенный открывающий рейз (2–2,5 BB). У вас позиция на всех улицах и туз в руке."},
+  {cat:"Префлоп",pos:"SB",stack:25,hero:["Qs","Qh"],
+   text:"Все сбросили до вас на малом блайнде.",opts:["Фолд","Колл (лимп)","Рейз"],ok:2,
+   why:"Дамы — одна из лучших стартовых рук. Рейзом вы строите банк и не даёте большому блайнду бесплатно посмотреть флоп с любой мусорной рукой."},
+  {cat:"Префлоп",pos:"BB",stack:30,hero:["8h","6h"],
+   text:"Баттон делает минимальный рейз до 2 BB. Малый блайнд сбросил.",opts:["Фолд","Колл","Рейз"],ok:1,
+   why:"Вам нужно доплатить всего 1 BB, а в банке уже 3,5 BB с анте. С такой ценой 86 одномастные легко защищают блайнд коллом: рука хорошо собирает стриты и флеши."},
+  {cat:"Префлоп",pos:"BTN",stack:40,hero:["Ah","Qc"],
+   text:"UTG сделал рейз до 2,5 BB, игрок со средней позиции сделал 3-бет до 7 BB.",opts:["Фолд","Колл","Рейз"],ok:0,
+   why:"Рейз с первой позиции плюс 3-бет — это очень сильные диапазоны. Против них AQ часто доминирует: AK, AA, KK, QQ. Здесь дисциплинированный фолд дешевле всего."},
+  {cat:"Префлоп",pos:"BTN",stack:30,hero:["Kd","Ks"],
+   text:"UTG сделал рейз до 2,5 BB, остальные сбросили.",opts:["Фолд","Колл","Рейз"],ok:2,
+   why:"С королями нужно делать 3-бет (примерно до 7–8 BB): так вы строите банк с почти лучшей рукой и выбиваете тех, кто мог бы дёшево собрать сет или стрит."},
+
+  /* --- Постфлоп и шансы --- */
+  {cat:"Постфлоп и шансы",pos:"BTN",stack:35,pot:"6 BB",hero:["7s","7d"],board:["7h","Kc","2d"],
+   text:"Вы собрали сет на сухом флопе. Соперник на большом блайнде прочекал.",opts:["Чек","Ставка"],ok:1,
+   why:"Сет на сухой доске — монстр. Ставьте небольшую сумму (1/3 банка): король или дро могут заплатить, и вы начинаете строить банк. Если чекать, можно недобрать."},
+  {cat:"Постфлоп и шансы",pos:"BB",stack:20,pot:"1 000",hero:["Ah","5h"],board:["Kh","9h","4c","2s"],
+   text:"Терн. В банке 1 000. Соперник идёт олл-ин на 1 000. У вас натсовое флеш-дро, впереди одна карта.",opts:["Фолд","Колл"],ok:0,
+   why:"Чтобы колл окупался, нужно ≈33% шансов (платите 1 000, чтобы забрать 3 000). Флешу помогут 9 карт из 46: это ≈20%. Правило: аутов × 2 на одной карте = 18%. Не хватает, и соперник уже всё поставил, добрать больше не получится. Фолд."},
+  {cat:"Постфлоп и шансы",pos:"BB",stack:40,pot:"1 000",hero:["Ah","5h"],board:["Kh","9h","4c","2s"],
+   text:"Та же доска, терн. В банке 1 000, но соперник ставит всего 250.",opts:["Фолд","Колл"],ok:1,
+   why:"Теперь нужно доплатить 250, чтобы забрать 1 500: хватает ≈17% шансов. У вас ≈20%, и если флеш придёт, можно добрать ещё. Это колл."},
+  {cat:"Постфлоп и шансы",pos:"BTN",stack:25,pot:"8 BB",hero:["As","Ks"],board:["9s","5s","2h"],
+   text:"Флоп. Соперник идёт олл-ин на размер банка. Впереди ещё две карты.",opts:["Фолд","Колл"],ok:1,
+   why:"У вас натсовое флеш-дро (9 аутов) плюс туз и король, которые тоже могут выиграть (ещё ≈6 аутов). Это около 15 аутов: по правилу ×4 на две карты выходит ≈55%. Нужно только 33%. Против большинства рук вы даже фаворит. Колл."},
+
+  /* --- Кто выиграл? (комбинации) --- */
+  {cat:"Кто выиграл?",hero:["Ks","Qd"],villain:["Jc","Jh"],board:["Ah","Ad","8c","8s","3h"],
+   text:"Вскрытие на ривере.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:1,
+   why:"У вас две пары тузы и восьмёрки с кикером K. У соперника две пары тузы и вальты: валеты старше восьмёрок. Пара с доски «перебивается» его карманной парой."},
+  {cat:"Кто выиграл?",hero:["5h","4h"],villain:["Ah","Ac"],board:["6h","7c","8d","Ks","2h"],
+   text:"Соперник с карманными тузами пошёл олл-ин на префлопе, вы уравняли.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:0,
+   why:"У вас стрит от 4 до 8. У соперника пара тузов. Стрит сильнее любой пары."},
+  {cat:"Кто выиграл?",hero:["2c","3d"],villain:["Ad","Ah"],board:["Ts","Js","Qs","Ks","As"],
+   text:"На столе выпал роял-флеш пик.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:2,
+   why:"Лучшая комбинация — роял-флеш — целиком лежит на столе, и улучшить её никто не может. Играет «доска», банк делится поровну."},
+  {cat:"Кто выиграл?",hero:["Ah","2h"],villain:["Kh","Qh"],board:["9h","6h","3h","Jc","4s"],
+   text:"У обоих флеш в червах.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:0,
+   why:"Флеши сравниваются по старшей карте. У вас флеш от туза (A-9-6-3-2), у соперника от короля (K-Q-9-6-3). Ваш старше — это натсовый флеш."},
+  {cat:"Кто выиграл?",hero:["9c","9d"],villain:["As","Kc"],board:["9h","Ad","Ac","4s","2d"],
+   text:"Соперник собрал тройку тузов.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:0,
+   why:"У вас фулл-хаус: три девятки и пара тузов с доски. У соперника только сет тузов (тройка). Фулл-хаус сильнее тройки."},
+  {cat:"Кто выиграл?",hero:["As","Jd"],villain:["Ac","Qh"],board:["Ad","7s","4c","2h","9s"],
+   text:"У обоих пара тузов.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:1,
+   why:"При одинаковой паре решает кикер — следующая по старшинству карта. У соперника дама, у вас валет. Выигрывает соперник."},
+  {cat:"Кто выиграл?",hero:["8c","9c"],villain:["Kd","Ad"],board:["Tc","Jd","Qc","3c","2s"],
+   text:"У соперника стрит от туза.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:0,
+   why:"У соперника стрит 10-J-Q-K-A, но у вас пять треф: 8-9-10-Q-3. Это флеш, а флеш старше любого стрита."},
+  {cat:"Кто выиграл?",hero:["Ac","3d"],villain:["Kc","Qd"],board:["5s","6h","7d","8c","9s"],
+   text:"На столе стрит от 5 до 9.",ask:"Чья рука сильнее?",opts:["Ваша","Соперника","Делёж банка"],ok:2,
+   why:"Стрит 5-9 на доске. Чтобы его улучшить, нужна десятка (стрит до 10), а её нет ни у кого. Старшие карты в руке тут не помогают: играют пять лучших карт, и у обоих это доска. Делёж."},
+];
+
+/* ---------- Тренажёр ---------- */
+function Trainer({onClose}){
+  const cats=["Все",...Array.from(new Set(TRAIN.map(x=>x.cat)))];
+  const [cat,setCat]=useState("Все");
+  const [deck,setDeck]=useState(()=>shuffle(TRAIN));
+  const [i,setI]=useState(0);
+  const [pick,setPick]=useState(null);
+  const [score,setScore]=useState({ok:0,all:0});
+  const [streak,setStreak]=useState(0);
+  const [best,setBest]=useState(()=>lsGet("paradise_tr_best",0));
+  const box=React.useRef(null);
+  const toTop=()=>{try{box.current&&box.current.scrollTo({top:0,behavior:"smooth"});}catch(e){}};
+  const restart=(c)=>{setDeck(shuffle(c==="Все"?TRAIN:TRAIN.filter(x=>x.cat===c)));setI(0);setPick(null);setScore({ok:0,all:0});setStreak(0);toTop();};
+  const chooseCat=(c)=>{haptic();setCat(c);restart(c);};
+  const q=deck[i];
+  const answer=(k)=>{
+    if(pick!==null) return;
+    setPick(k);
+    const ok=k===q.ok;
+    notifyHaptic(ok?"success":"error");
+    setScore(s=>({ok:s.ok+(ok?1:0),all:s.all+1}));
+    if(ok){ const n=streak+1; setStreak(n); if(n>best){setBest(n);lsSet("paradise_tr_best",n);} }
+    else setStreak(0);
+  };
+  const next=()=>{haptic();setPick(null);setI(i+1);toTop();};
+  return (
+    <div className="tour-detail" ref={box}>
+      <div className="td-head">
+        <button className="td-back" onClick={onClose} aria-label="Назад">‹</button>
+        <div className="name">Тренажёр</div>
+        <div className="tr-top"><span className="pill sc">{UI.check}{score.ok}/{score.all}</span><span className="pill st">{UI.flame}{streak}</span></div>
+      </div>
+      <div className="tr-cats">
+        {cats.map(c=><div key={c} className={"tr-cat"+(cat===c?" on":"")} onClick={()=>chooseCat(c)}>{c}</div>)}
+      </div>
+      {q ? <>
+        <div className="felt">
+          {(q.pos||q.stack||q.pot) && <div className="facts">
+            {q.pos && <div className="fact"><span>Позиция</span>{q.pos}</div>}
+            {q.stack && <div className="fact"><span>Стек</span>{q.stack} BB</div>}
+            {q.pot && <div className="fact"><span>Банк</span>{q.pot}</div>}
+          </div>}
+          {q.villain && <div className="zone"><div className="fk">Соперник</div><div className="cards">{q.villain.map((c,j)=><PCard key={i+c} c={c} sm i={j}/>)}</div></div>}
+          {q.board && <div className="zone"><div className="fk">Стол</div><div className="cards">{q.board.map((c,j)=><PCard key={i+c} c={c} sm i={j+(q.villain?2:0)}/>)}</div></div>}
+          <div className="zone"><div className="fk">Ваши карты</div><div className="cards">{q.hero.map((c,j)=><PCard key={i+c} c={c} i={j+(q.board?q.board.length:0)+(q.villain?2:0)}/>)}</div></div>
+        </div>
+        <div className="tr-q">
+          <div className="story">{q.text}</div>
+          <div className="ask">{q.ask||"Ваше действие?"}</div>
+        </div>
+        <div className="tr-opts">
+          {q.opts.map((o,k)=>(
+            <button key={k} className={"tr-opt"+(pick===null?"":k===q.ok?" yes":k===pick?" no":" dim")} onClick={()=>answer(k)}>{o}</button>
+          ))}
+        </div>
+        {pick!==null && <>
+          <div className="tr-why">
+            <div className={"vh "+(pick===q.ok?"yes":"no")}>{pick===q.ok?"Верно!":"Не совсем. Правильно: «"+q.opts[q.ok]+"»"}</div>
+            {q.why}
+          </div>
+          <button className="btn em tr-next" onClick={next}>{i+1<deck.length?"Следующая раздача →":"Итоги →"}</button>
+        </>}
+        <div style={{textAlign:"center",color:"var(--muted2)",fontSize:12,marginTop:14}}>Раздача {i+1} из {deck.length} · рекорд серии: {best}</div>
+      </> : (
+        <div className="tr-done">
+          <div style={{fontSize:13,letterSpacing:2,textTransform:"uppercase",color:"var(--muted2)"}}>Результат</div>
+          <div className="big" style={{marginTop:10}}>{score.ok} / {score.all}</div>
+          <div style={{color:"var(--muted)",marginTop:10,fontSize:14,lineHeight:1.5}}>
+            {score.all && score.ok/score.all>=.8 ? "Отлично! Вы готовы к турниру." : score.all && score.ok/score.all>=.5 ? "Хорошо, но есть над чем поработать." : "Пройдите ещё раз и почитайте объяснения — дальше пойдёт легче."}
+          </div>
+          <div style={{color:"var(--muted2)",marginTop:6,fontSize:13}}>Рекорд серии верных ответов: {best}</div>
+          <button className="btn em" onClick={()=>{haptic();restart(cat);}}>Пройти ещё раз</button>
+          <button className="btn gh" onClick={onClose}>Закрыть</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Колесо фортуны ---------- */
+/* Призы по умолчанию — для демо-режима и как подсказка. Настоящие задаются в админке. */
+const DEFAULT_WHEEL={enabled:true,cooldownH:24,prizes:[
+  {id:"rebuy",label:"Бесплатный ребай",weight:5,icon:"🔄"},
+  {id:"c2k",label:"+2 000 фишек",weight:25,icon:"🪙"},
+  {id:"none1",label:"Повезёт завтра",weight:20,icon:"🍀",empty:true},
+  {id:"c5k",label:"+5 000 фишек",weight:15,icon:"💰"},
+  {id:"disc",label:"Скидка 50% на бай-ин",weight:3,icon:"🎟"},
+  {id:"none2",label:"Повезёт завтра",weight:20,icon:"🍀",empty:true},
+  {id:"c10k",label:"+10 000 фишек",weight:7,icon:"💎"},
+  {id:"hook",label:"Кальян в подарок",weight:5,icon:"💨"},
+]};
+const wheelPrizes=(cfg)=>asList(cfg&&cfg.prizes).filter(p=>p&&p.label&&(+p.weight||0)>0);
+function pickPrize(prizes){
+  const total=prizes.reduce((s,p)=>s+(+p.weight||0),0);
+  let r;
+  try{ r=crypto.getRandomValues(new Uint32Array(1))[0]/4294967296; }catch(e){ r=Math.random(); }
+  r*=total;
+  for(let k=0;k<prizes.length;k++){ r-=(+prizes[k].weight||0); if(r<0) return k; }
+  return prizes.length-1;
+}
+function splitLabel(s){
+  if(s.length<=11) return [s];
+  const words=s.split(" "); let a="",b="";
+  for(const w of words){ if((a+" "+w).trim().length<=Math.max(11,Math.ceil(s.length/2))&&!b) a=(a+" "+w).trim(); else b=(b+" "+w).trim(); }
+  return b?[a,b]:[a];
+}
+const SEG_FILL=[["url(#gEm)","#fff"],["url(#gDk)","#eef5f1"],["url(#gGd)","#2a1d06"],["url(#gDk)","#eef5f1"]];
+/* статичный обод с огоньками — не вращается */
+function WheelRim(){
+  const bulbs=[];
+  for(let k=0;k<24;k++){ const a=k*15*Math.PI/180; bulbs.push(<circle key={k} className={"bulb "+(k%2?"b":"a")} cx={104*Math.sin(a)} cy={-104*Math.cos(a)} r="2.7"/>); }
+  return (
+    <svg className="wh" viewBox="-110 -110 220 220" style={{position:"absolute",inset:0}}>
+      <defs>
+        <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fff0c2"/><stop offset=".35" stopColor="#e7c977"/><stop offset=".7" stopColor="#9c7a33"/><stop offset="1" stopColor="#e2c06c"/>
+        </linearGradient>
+        <filter id="bglow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <circle r="109" fill="url(#rimG)"/>
+      <circle r="100" fill="#06110c"/>
+      {bulbs}
+    </svg>
+  );
+}
+/* вращающаяся часть: секторы */
+function WheelSvg({prizes,winIdx}){
+  const n=prizes.length, seg=360/n, R=98;
+  const pt=(a,r)=>[r*Math.sin(a*Math.PI/180), -r*Math.cos(a*Math.PI/180)];
+  const arc=(k)=>{const [x0,y0]=pt(k*seg,R),[x1,y1]=pt((k+1)*seg,R);return `M0 0 L${x0} ${y0} A${R} ${R} 0 ${seg>180?1:0} 1 ${x1} ${y1} Z`;};
+  return (
+    <svg className="wh" viewBox="-110 -110 220 220" style={{filter:"none"}}>
+      <defs>
+        <radialGradient id="gEm" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".25" stopColor="#0f5d43"/><stop offset="1" stopColor="#25a678"/></radialGradient>
+        <radialGradient id="gDk" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".25" stopColor="#071a12"/><stop offset="1" stopColor="#123c2d"/></radialGradient>
+        <radialGradient id="gGd" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".25" stopColor="#a9873f"/><stop offset="1" stopColor="#f1d991"/></radialGradient>
+        <radialGradient id="gEmpty" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset=".25" stopColor="#0a1711"/><stop offset="1" stopColor="#172b23"/></radialGradient>
+        <radialGradient id="shine" cx="0" cy="-60" r="120" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#fff" stopOpacity=".14"/><stop offset="1" stopColor="#fff" stopOpacity="0"/></radialGradient>
+      </defs>
+      {prizes.map((p,k)=>{
+        const [fill,fg]=p.empty?["url(#gEmpty)","#7f9e92"]:SEG_FILL[k%SEG_FILL.length];
+        const lines=splitLabel(p.label), fs=lines.some(l=>l.length>11)?7.2:8.4;
+        return (
+          <g key={p.id||k}>
+            <path d={n===1?`M0 ${-R} A${R} ${R} 0 1 1 -0.01 ${-R}Z`:arc(k)} fill={fill}/>
+            <g transform={`rotate(${k*seg+seg/2})`}>
+              <text transform="translate(0,-88) rotate(90)" fill={fg} fontSize={fs} fontWeight="800" letterSpacing="-.1" fontFamily="Manrope,-apple-system,sans-serif">
+                {lines.map((l,j)=><tspan key={j} x="0" dy={j===0?`${0.35-(lines.length-1)*0.55}em`:"1.1em"}>{l}</tspan>)}
+              </text>
+            </g>
+          </g>
+        );
+      })}
+      {prizes.map((p,k)=>{const [x,y]=pt(k*seg,R);return <line key={"l"+k} x1="0" y1="0" x2={x} y2={y} stroke="#e7c977" strokeOpacity=".75" strokeWidth="1.1"/>;})}
+      {winIdx!=null && <path className="seg-win" d={arc(winIdx)} fill="#fff" fillOpacity=".22" stroke="#fff3c7" strokeWidth="1.6"/>}
+      <circle r={R} fill="url(#shine)"/>
+      <circle r={R-3} fill="none" stroke="rgba(0,0,0,.35)" strokeWidth="6"/>
+    </svg>
+  );
+}
+function Confetti(){
+  const cols=["#34d29b","#e7c977","#ffffff","#ff9e7d","#9ff3d0"];
+  const bits=React.useMemo(()=>Array.from({length:70},(_,k)=>({
+    left:Math.random()*100, delay:Math.random()*.5, dur:2.2+Math.random()*1.6,
+    dx:(Math.random()-.5)*160+"px", r:(Math.random()*900-450)+"deg", c:cols[k%cols.length], w:5+Math.random()*5
+  })),[]);
+  return <div className="confetti">{bits.map((b,k)=><i key={k} style={{left:b.left+"%",background:b.c,width:b.w,height:b.w*1.5,animationDuration:b.dur+"s",animationDelay:b.delay+"s","--dx":b.dx,"--r":b.r}}/>)}</div>;
+}
+const fmtLeft=(ms)=>{const s=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return `${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`;};
+const selHaptic=()=>{try{TG&&TG.HapticFeedback&&TG.HapticFeedback.selectionChanged();}catch(e){}};
+
+function WheelScreen({cfg,last,spins,now,onSpin,onClose}){
+  const prizes=wheelPrizes(cfg);
+  const cooldown=Math.max(0,+((cfg&&cfg.cooldownH)||0))*3600000;
+  const left=last?Math.max(0,last+cooldown-now):0;
+  const [busy,setBusy]=useState(false);
+  const [win,setWin]=useState(null);
+  const [winIdx,setWinIdx]=useState(null);
+  const [boom,setBoom]=useState(false);
+  const [err,setErr]=useState("");
+  const rotor=React.useRef(null), ptr=React.useRef(null), rot=React.useRef(0), lastHap=React.useRef(0);
+  const ready=cfg&&cfg.enabled!==false&&prizes.length>1;
+  const canSpin=ready&&!busy&&left<=0;
+  const myWins=asList(spins).filter(s=>!s.empty).sort((a,b)=>(b.ts||0)-(a.ts||0));
+
+  /* щелчок указателя и лёгкая вибрация на каждом секторе */
+  const tick=()=>{
+    const el=ptr.current; if(el){ el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick"); }
+    const t=performance.now(); if(t-lastHap.current>70){ lastHap.current=t; selHaptic(); }
+  };
+  const animateTo=(target,dur,done)=>{
+    const start=rot.current, t0=performance.now(), seg=360/prizes.length;
+    let lastK=Math.floor(start/seg);
+    const ease=t=>1-Math.pow(1-t,4);
+    const step=(tm)=>{
+      const t=Math.min(1,(tm-t0)/dur), a=start+(target-start)*ease(t);
+      rot.current=a; if(rotor.current) rotor.current.style.transform=`rotate(${a}deg)`;
+      const k=Math.floor(a/seg); if(k!==lastK){ lastK=k; tick(); }
+      if(t<1) requestAnimationFrame(step); else done();
+    };
+    requestAnimationFrame(step);
+  };
+  const spin=()=>{
+    if(!canSpin) return;
+    haptic("medium"); setErr(""); setBusy(true); setWinIdx(null);
+    const k=pickPrize(prizes), prize=prizes[k];
+    onSpin(prize).then(()=>{
+      const seg=360/prizes.length, mid=(k+.5)*seg, jitter=(Math.random()-.5)*seg*.6;
+      const cur=((rot.current%360)+360)%360;
+      const delta=((360-mid-jitter-cur)%360+360)%360;
+      animateTo(rot.current+360*7+delta,5600,()=>{
+        setBusy(false); setWinIdx(k);
+        notifyHaptic(prize.empty?"warning":"success");
+        setTimeout(()=>{ setWin(prize); if(!prize.empty){ setBoom(true); setTimeout(()=>setBoom(false),4200); } },650);
+      });
+    }).catch(e=>{
+      setBusy(false);
+      const m=((e&&(e.code||e.message))||"").toString().toLowerCase();
+      setErr(m.indexOf("permission")>=0||m.indexOf("denied")>=0
+        ? "Сейчас крутить нельзя: прошло меньше времени, чем нужно, или колесо ещё не настроено."
+        : "Нет связи с сервером. Попробуйте ещё раз.");
+      notifyHaptic("error");
+    });
+  };
+  return (
+    <div className="tour-detail">
+      <div className="td-head">
+        <button className="td-back" onClick={onClose} aria-label="Назад">‹</button>
+        <div className="name">Колесо фортуны</div>
+      </div>
+      {!ready ? (
+        <div style={{marginTop:80,textAlign:"center",color:"var(--muted)"}}>
+          <div className="wh-win"><div className="wbig empty">{UI.wheel}</div></div>
+          <div style={{marginTop:16,fontSize:15}}>Колесо скоро заработает</div>
+        </div>
+      ) : <>
+        <div className="wh-stage">
+          <div className={"wh-wrap"+(busy?" spinning":"")}>
+            <WheelRim/>
+            <div style={{position:"absolute",inset:0}}>
+              <div className="wh-rotor" ref={rotor} style={{transform:`rotate(${rot.current}deg)`}}><WheelSvg prizes={prizes} winIdx={winIdx}/></div>
+            </div>
+            <div className="wh-ptr" ref={ptr}>
+              <svg viewBox="0 0 34 46"><defs><linearGradient id="ptrG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff3c7"/><stop offset=".5" stopColor="#e7c977"/><stop offset="1" stopColor="#9c7a33"/></linearGradient></defs>
+                <path d="M17 45 L3.5 15 A14 14 0 1 1 30.5 15 Z" fill="url(#ptrG)" stroke="#6e5420" strokeWidth="1"/><circle cx="17" cy="14" r="5" fill="#0b2a1f"/></svg>
+            </div>
+            <div className="wh-hub"><div className="in"><Logo size={26} color="#e7c977"/></div></div>
+          </div>
+        </div>
+        <div style={{padding:"0 20px"}}>
+          <button className="btn em" style={{marginTop:28}} disabled={!canSpin} onClick={spin}>
+            {busy?"Крутим…":left>0?"Уже крутили":"Крутить колесо"}
+          </button>
+          {left>0 && !busy && <div className="wh-cd">Следующая попытка через <b>{fmtLeft(left)}</b></div>}
+          {left<=0 && !busy && cooldown>0 && <div className="wh-cd">Одна попытка раз в {cfg.cooldownH} ч.</div>}
+          {err && <div className="wh-cd" style={{color:"#f3a7ae"}}>{err}</div>}
+        </div>
+        <div style={{padding:"0 20px"}}>
+          <div className="eyebrow">Мои призы</div>
+          {myWins.length ? myWins.map((s,k)=>(
+            <div className={"prize-row"+(s.used?" used":"")} key={s.id||k}>
+              <div className="pico">{UI.gift}</div>
+              <div><div className="pn">{s.label}</div><div className="pd">{fmtDT(s.ts)}</div></div>
+              <div className={"ps "+(s.used?"used":"wait")}>{s.used?"Получен":"Ждёт вас"}</div>
+            </div>
+          )) : <div style={{color:"var(--muted2)",fontSize:13.5,padding:"6px 2px"}}>Пока призов нет — крутите колесо!</div>}
+          {myWins.some(s=>!s.used) && <div style={{color:"var(--muted2)",fontSize:12.5,marginTop:12,lineHeight:1.5}}>
+            Чтобы забрать приз, покажите этот экран администратору клуба.</div>}
+        </div>
+      </>}
+      {boom && <Confetti/>}
+      {win && (
+        <div className="overlay" onClick={()=>setWin(null)}>
+          <div className="sheet" onClick={e=>e.stopPropagation()}>
+            <div className="grab"></div>
+            <div className="wh-win">
+              <div className={"wbig"+(win.empty?" empty":"")}>{win.empty?UI.clover:UI.gift}</div>
+              <div className="wl">{win.empty?"В этот раз мимо":win.label}</div>
+              <div className="wt">{win.empty
+                ? "Не расстраивайтесь — следующая попытка уже скоро."
+                : "Приз сохранён в разделе «Мои призы». Покажите его администратору, чтобы забрать."}</div>
+            </div>
+            <button className="btn em" onClick={()=>setWin(null)}>{win.empty?"Понятно":"Отлично!"}</button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ---------- Новости клуба ---------- */
+function NewsCard({n,unread}){
+  return (
+    <div className={"news"+(unread?" unread":"")}>
+      <div className="nt">{n.text}</div>
+      <div className="nd">{unread && <span className="new">● новое</span>}{fmtDT(n.ts)}</div>
+    </div>
+  );
+}
+function NewsSheet({news,seen,onClose}){
+  return (
+    <div className="overlay" onClick={onClose}>
+      <div className="sheet" onClick={e=>e.stopPropagation()}>
+        <div className="grab"></div>
+        <h3>Новости клуба</h3>
+        <div className="msub">Объявления от администрации Paradise</div>
+        {news.length ? news.map(n=><NewsCard key={n.id} n={n} unread={(n.ts||0)>seen}/>)
+          : <div className="hempty"><div style={{fontSize:14,color:"var(--muted)"}}>Пока новостей нет</div></div>}
+        <button className="btn gh" onClick={onClose} style={{marginTop:16}}>Закрыть</button>
+      </div>
+    </div>
+  );
+}
+
+/* Разрешение боту писать игроку в личку (нужно для рассылок).
+   Если доступ уже есть, Telegram отвечает «да» без всплывающего окна. */
+const CAN_ASK_WRITE = !!(IN_TG && TG && TG.requestWriteAccess && TG.isVersionAtLeast && TG.isVersionAtLeast("6.9"));
+function askWriteAccess(onResult){
+  if(!CAN_ASK_WRITE){ onResult(false); return; }
+  try{ TG.requestWriteAccess(ok=>onResult(!!ok)); }catch(e){ onResult(false); }
+}
+
 /* Экран для случая, когда страницу открыли по прямой ссылке, а не из бота */
 function NeedTelegram(){
   return (
@@ -1631,6 +2345,36 @@ function App(){
   const [details,setDetails]=useState(null);
   const [tours,setTours]=useState([]);
   const [players,setPlayers]=useState([]);
+  /* новое: тренажёр, колесо, новости */
+  const [trainer,setTrainer]=useState(false);
+  const [wheelOpen,setWheelOpen]=useState(false);
+  const [newsOpen,setNewsOpen]=useState(false);
+  const [wheelCfg,setWheelCfg]=useState(FB_ON?null:DEFAULT_WHEEL);
+  const [wheelLast,setWheelLast]=useState(null);
+  const [mySpins,setMySpins]=useState(null);
+  const [newsRaw,setNewsRaw]=useState(null);
+  const [srvOffset,setSrvOffset]=useState(0);
+  const [now,setNow]=useState(Date.now());
+  const [newsSeen,setNewsSeen]=useState(()=>lsGet("paradise_news_seen",0));
+  const [notifyHidden,setNotifyHidden]=useState(()=>lsGet("paradise_notify_hide",false));
+  React.useEffect(()=>{
+    if(!MY_ID) return;
+    const offs=[
+      club.listen("wheel/config",v=>{ if(FB_ON) setWheelCfg(v); }),
+      club.listen("wheel/last/"+MY_ID,v=>setWheelLast(typeof v==="number"?v:null)),
+      club.listen("wheel/spins/"+MY_ID,v=>setMySpins(v)),
+      club.listen("news",v=>setNewsRaw(v),{last:30}),
+      club.listen(".info/serverTimeOffset",v=>setSrvOffset(+v||0)),
+    ];
+    return ()=>offs.forEach(f=>f());
+  },[]);
+  /* часы для обратного отсчёта колеса — тикают, только пока колесо видно */
+  React.useEffect(()=>{
+    setNow(Date.now());
+    if(!wheelOpen && tab!=="home") return;
+    const t=setInterval(()=>setNow(Date.now()),wheelOpen?1000:30000);
+    return ()=>clearInterval(t);
+  },[wheelOpen,tab]);
   React.useEffect(()=>{
     if(!MY_ID) return;
     let created=false, photoSynced=false, claimed=false; // без флагов неудачная запись повторялась бы на каждом обновлении
@@ -1741,6 +2485,41 @@ function App(){
     const lvl=Math.max(0,Math.min(BLINDS_APP.length-1,tt.level||0));
     setWatch({name:tt.name,total:regs.length,inPlay,out,blinds:BLINDS_APP[lvl]});
   };
+  /* новости: свежие сверху */
+  const news=asList(newsRaw).filter(n=>n&&n.text).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const unread=news.filter(n=>(n.ts||0)>newsSeen).length;
+  const openNews=()=>{haptic();setNewsOpen(true);};
+  const closeNews=()=>{setNewsOpen(false); if(news[0]){ const t=news[0].ts||0; setNewsSeen(t); lsSet("paradise_news_seen",t); }};
+  /* колесо */
+  const srvNow=now+srvOffset;
+  const cooldownMs=Math.max(0,+((wheelCfg&&wheelCfg.cooldownH)||0))*3600000;
+  const wheelReady=!!(wheelCfg&&wheelCfg.enabled!==false&&wheelPrizes(wheelCfg).length>1&&(!wheelLast||srvNow-wheelLast>=cooldownMs));
+  const doSpin=(prize)=>{
+    if(!FB_ON){
+      const t=Date.now();
+      setWheelLast(t);
+      setMySpins(s=>({...(s||{}),[uid()]:{prize:prize.id,label:prize.label,icon:prize.icon||"",empty:!!prize.empty,ts:t,used:false}}));
+      return Promise.resolve();
+    }
+    return club.spin(MY_ID,prize);
+  };
+  /* разрешение на сообщения от бота: спрашиваем, пока игрок его не дал */
+  const wantNotify=CAN_ASK_WRITE && myPlayer && myPlayer.notify!==true && !notifyHidden;
+  const askNotify=()=>{
+    haptic();
+    askWriteAccess(ok=>{
+      if(ok) store.saveAsync("players",{id:MY_ID,notify:true}).catch(()=>{});
+      else { setNotifyHidden(true); lsSet("paradise_notify_hide",true); }
+    });
+  };
+  /* Один раз при первом заходе спрашиваем сами. Если бот уже может писать,
+     Telegram ответит «да» молча, и игрок просто попадёт в рассылку. */
+  React.useEffect(()=>{
+    if(!agreed || !CAN_ASK_WRITE || !myPlayer || myPlayer.notify===true) return;
+    if(lsGet("paradise_notify_asked",false)) return;
+    lsSet("paradise_notify_asked",true);
+    askWriteAccess(ok=>{ if(ok) store.saveAsync("players",{id:MY_ID,notify:true}).catch(()=>{}); });
+  },[agreed,!!myPlayer]);
   try{ window.__paradise={players,tours,myId:MY_ID}; }catch(e){}
   /* Без Telegram личность подтвердить нечем — внутрь не пускаем */
   if(!MY_ID) return <NeedTelegram/>;
@@ -1760,7 +2539,9 @@ function App(){
         <span className="pill"><span className="suit"><Logo size={12} color="#34d29b"/></span> Paradise · Покерный к...</span>
         <span className="dots">•••</span>
       </div>}
-      {tab==="home" && <Home live={live[0]||null} open={open} onReg={setReg} onWatch={showWatch} onOpen={c=>setDetails(c.id)} go={setTab}/>}
+      {tab==="home" && <Home live={live[0]||null} open={open} onReg={setReg} onWatch={showWatch} onOpen={c=>setDetails(c.id)} go={setTab}
+        extras={{news,unread,seen:newsSeen,openNews,wheelReady,askNotify:wantNotify?askNotify:null,
+                 openTrainer:()=>setTrainer(true),openWheel:()=>setWheelOpen(true)}}/>}
       {tab==="tour" && <Tournaments live={live} open={open} past={past} onReg={setReg} onWatch={showWatch} onResults={showResults} onOpen={c=>setDetails(c.id)}/>}
       {tab==="rate" && <Rating players={players}/>}
       {tab==="prof" && <Profile history={myHistory} active={myActive} onSettings={setSettings}/>}
@@ -1781,6 +2562,9 @@ function App(){
       {standings && <ResultsSheet data={standings} onClose={()=>setStandings(null)}/>}
       {details && <TournamentDetails tour={tours.find(t=>t.id===details)} card={allCards.find(c=>c.id===details)} players={players}
         onClose={()=>setDetails(null)} onReg={setReg} onWatch={showWatch} onResults={showResults}/>}
+      {trainer && <Trainer onClose={()=>setTrainer(false)}/>}
+      {wheelOpen && <WheelScreen cfg={wheelCfg} last={wheelLast} spins={mySpins} now={srvNow} onSpin={doSpin} onClose={()=>setWheelOpen(false)}/>}
+      {newsOpen && <NewsSheet news={news} seen={newsSeen} onClose={closeNews}/>}
     </div>
   );
 }
