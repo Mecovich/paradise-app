@@ -279,6 +279,27 @@ input.mini:focus{border-color:var(--gold-dim);}
   .btn.sm{padding:9px 12px;}
   .togg{transform:scale(1.15);}
 }
+
+/* ===== новое: колесо и рассылка ===== */
+.note-box{background:rgba(231,201,119,.1);border:1px solid rgba(231,201,119,.35);color:#f0d68f;border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14px;}
+.wheel-tbl td{padding:10px 12px;} .wheel-tbl th{padding:12px;}
+.grid-bc{display:grid;grid-template-columns:1.4fr 1fr;gap:18px;align-items:start;}
+@media(max-width:980px){.grid-bc{grid-template-columns:1fr;}}
+.bc-bar{height:8px;border-radius:8px;background:var(--panel3);overflow:hidden;}
+.bc-bar>div{height:100%;background:linear-gradient(90deg,var(--crimson),var(--gold));transition:width .2s;}
+textarea.inp{font-family:inherit;}
+@media(max-width:600px){
+  .wheel-tbl{min-width:0 !important;}
+  .wheel-tbl thead{display:none;}
+  .wheel-tbl,.wheel-tbl tbody{display:block;}
+  .wheel-tbl tr{display:grid;grid-template-columns:56px minmax(0,1fr) 72px;gap:8px 10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+  .wheel-tbl td{padding:0 !important;border:none !important;}
+  .wheel-tbl td:nth-child(4){grid-row:2;grid-column:1;}
+  .wheel-tbl td:nth-child(5){grid-row:2;grid-column:2;justify-self:start;display:flex;align-items:center;gap:8px;}
+  .wheel-tbl td:nth-child(5)::after{content:"пустой";font-size:12px;color:var(--muted2);}
+  .wheel-tbl td:nth-child(6){grid-row:2;grid-column:2 / 4;justify-self:end;}
+  .wheel-tbl input.mini,.wheel-tbl .inp{width:100% !important;min-width:0;}
+}
 </style>
 </head>
 <body>
@@ -570,6 +591,8 @@ const I={
   flag:<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>,
   out:<svg viewBox="0 0 24 24"><path d="M14 4h5v16h-5M14 12H4m0 0l4-4m-4 4l4 4"/></svg>,
   copy:<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg>,
+  wheel:<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 3.5v7M12 13.5v7M3.5 12h7M13.5 12h7M6 6l4.8 4.8M13.2 13.2L18 18M18 6l-4.8 4.8M10.8 13.2L6 18"/></svg>,
+  send:<svg viewBox="0 0 24 24"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>,
 };
 /* ===== система рейтинга Paradise ===== */
 const PAYOUT={ reg:[100,50,30,20,10,10,0,0,0,0], china:[150,100,50,30,20,10,0,0] };
@@ -1327,6 +1350,346 @@ function LiveControl({tours,players,saveTour,savePlayer,toast}){
    Раньше панель открывалась вообще без пароля: кто знал адрес, тот и управлял
    клубом. Теперь вход через Firebase Auth, а правами рулит база — писать может
    только тот, чей uid лежит в /admins. Одного знания адреса больше не хватает. */
+/* =====================================================================
+   НОВОЕ: колесо фортуны и рассылка через бота
+   ===================================================================== */
+const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const asList=(v)=>!v?[]:(Array.isArray(v)?v.filter(Boolean):Object.entries(v).map(([id,x])=>({id,...x})));
+const fmtDT=(ts)=>{const d=new Date(ts);if(isNaN(d.getTime()))return "—";const mm=["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"][d.getMonth()];return `${d.getDate()} ${mm}, ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;};
+const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+
+/* Подписка на узел базы; в демо-режиме без Firebase — пусто */
+function useNode(path,opts){
+  const [v,setV]=useState(undefined);
+  React.useEffect(()=>{
+    if(!FB_ON){ setV(null); return; }
+    let ref=_db.ref(path); if(opts&&opts.last) ref=ref.limitToLast(opts.last);
+    ref.on("value",s=>setV(s.val()),e=>{ _onError("Не удалось прочитать «"+path+"»: "+e.message); setV(null); });
+    return ()=>ref.off();
+  },[path]);
+  return v;
+}
+
+const DEFAULT_WHEEL={enabled:true,cooldownH:24,prizes:[
+  {id:"rebuy",label:"Бесплатный ребай",weight:5,icon:"🔄"},
+  {id:"c2k",label:"+2 000 фишек",weight:25,icon:"🪙"},
+  {id:"none1",label:"Повезёт завтра",weight:20,icon:"🍀",empty:true},
+  {id:"c5k",label:"+5 000 фишек",weight:15,icon:"💰"},
+  {id:"disc",label:"Скидка 50% на бай-ин",weight:3,icon:"🎟"},
+  {id:"none2",label:"Повезёт завтра",weight:20,icon:"🍀",empty:true},
+  {id:"c10k",label:"+10 000 фишек",weight:7,icon:"💎"},
+  {id:"hook",label:"Кальян в подарок",weight:5,icon:"💨"},
+]};
+
+/* ---------- Колесо фортуны ---------- */
+function WheelAdmin({players,toast}){
+  const cfg=useNode("wheel/config");
+  const spinsRaw=useNode("wheel/spins");
+  const [draft,setDraft]=useState(null);
+  const [filter,setFilter]=useState("wait");
+  const [q,setQ]=useState("");
+  /* черновик настроек заполняем один раз, когда настройки пришли из базы */
+  React.useEffect(()=>{
+    if(draft || cfg===undefined) return;
+    const base=cfg||DEFAULT_WHEEL;
+    setDraft({enabled:base.enabled!==false,cooldownH:base.cooldownH==null?24:base.cooldownH,
+              prizes:asList(base.prizes).map(p=>({id:p.id||uid(),label:p.label||"",icon:p.icon||"",weight:+p.weight||0,empty:!!p.empty}))});
+  },[cfg]);
+  const notSaved=cfg===null;
+  const pById=id=>players.find(p=>p.id===id);
+
+  const setP=(i,k,v)=>setDraft(d=>({...d,prizes:d.prizes.map((p,j)=>j===i?{...p,[k]:v}:p)}));
+  const addP=()=>setDraft(d=>({...d,prizes:[...d.prizes,{id:uid(),label:"",icon:"🎁",weight:10,empty:false}]}));
+  const delP=(i)=>setDraft(d=>({...d,prizes:d.prizes.filter((_,j)=>j!==i)}));
+  const move=(i,dir)=>setDraft(d=>{const a=d.prizes.slice();const j=i+dir;if(j<0||j>=a.length)return d;[a[i],a[j]]=[a[j],a[i]];return {...d,prizes:a};});
+  const total=draft?draft.prizes.reduce((s,p)=>s+(+p.weight||0),0):0;
+
+  const save=()=>{
+    const prizes=draft.prizes.map(p=>({id:p.id,label:String(p.label).trim(),icon:p.icon||"",weight:Math.max(0,+p.weight||0),empty:!!p.empty}))
+      .filter(p=>p.label);
+    if(prizes.filter(p=>p.weight>0).length<2){ _onError("На колесе должно быть хотя бы два сектора с шансом больше нуля"); return; }
+    const data={enabled:!!draft.enabled,cooldownH:Math.max(0,+draft.cooldownH||0),prizes};
+    if(!FB_ON){ toast("Демо-режим: настройки не сохраняются"); return; }
+    _db.ref("wheel/config").set(data).then(()=>toast("Настройки колеса сохранены")).catch(_fail("Сохранение колеса"));
+  };
+
+  /* все выигрыши всех игроков одной лентой */
+  const wins=[];
+  Object.entries(spinsRaw||{}).forEach(([pid,list])=>Object.entries(list||{}).forEach(([sid,s])=>{
+    if(s && !s.empty) wins.push({pid,sid,...s});
+  }));
+  wins.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const qq=q.trim().toLowerCase();
+  const shown=wins.filter(w=>(filter==="all"||(filter==="wait"?!w.used:w.used)))
+                  .filter(w=>!qq||((pById(w.pid)||{}).username||"").toLowerCase().includes(qq));
+  const waitN=wins.filter(w=>!w.used).length;
+  const setUsed=(w,used)=>{
+    if(!FB_ON) return;
+    _db.ref(`wheel/spins/${w.pid}/${w.sid}`).update({used,usedAt:used?firebase.database.ServerValue.TIMESTAMP:null})
+      .then(()=>toast(used?"Приз отмечен как выданный":"Отметка снята")).catch(_fail("Отметка приза"));
+  };
+
+  return (
+    <div>
+      <div className="head"><div><h1>Колесо фортуны</h1><div className="sub">Призы, шансы и выдача выигрышей</div></div></div>
+
+      {notSaved && <div className="note-box">Колесо ещё не настроено: игроки его не видят. Проверьте призы ниже и нажмите «Сохранить».</div>}
+
+      {draft && <div className="panel" style={{padding:20,marginBottom:22}}>
+        <div style={{display:"flex",alignItems:"center",gap:18,flexWrap:"wrap",marginBottom:18}}>
+          <label style={{display:"flex",alignItems:"center",gap:10,fontWeight:600,fontSize:14,cursor:"pointer"}}>
+            <div className={"togg"+(draft.enabled?" on":"")} onClick={()=>setDraft(d=>({...d,enabled:!d.enabled}))}></div>
+            Колесо включено
+          </label>
+          <label style={{display:"flex",alignItems:"center",gap:10,fontSize:14,color:"var(--muted)"}}>
+            Крутить раз в
+            <input className="mini" type="number" min="0" value={draft.cooldownH} onChange={e=>setDraft(d=>({...d,cooldownH:e.target.value}))}/>
+            часов
+          </label>
+        </div>
+        <div style={{overflowX:"auto"}}>
+        <table className="tbl wheel-tbl">
+          <thead><tr><th style={{width:70}}>Иконка</th><th>Приз (как на колесе)</th><th style={{width:100}}>Вес</th><th style={{width:80}}>Шанс</th><th style={{width:90}}>Пустой</th><th style={{width:130}}></th></tr></thead>
+          <tbody>
+            {draft.prizes.map((p,i)=>(
+              <tr key={p.id}>
+                <td><input className="mini" style={{width:52}} value={p.icon} onChange={e=>setP(i,"icon",e.target.value)}/></td>
+                <td><input className="inp" style={{padding:"8px 11px"}} value={p.label} placeholder="Например, +5 000 фишек" maxLength={24} onChange={e=>setP(i,"label",e.target.value)}/></td>
+                <td><input className="mini" type="number" min="0" value={p.weight} onChange={e=>setP(i,"weight",e.target.value)}/></td>
+                <td className="mono" style={{color:"var(--gold)",fontWeight:700}}>{total?Math.round((+p.weight||0)/total*1000)/10:0}%</td>
+                <td><div className={"togg"+(p.empty?" on":"")} title="Сектор без приза («Повезёт завтра»)" onClick={()=>setP(i,"empty",!p.empty)}></div></td>
+                <td style={{whiteSpace:"nowrap",textAlign:"right"}}>
+                  <button className="btn ghost sm" onClick={()=>move(i,-1)} title="Выше">↑</button>{" "}
+                  <button className="btn ghost sm" onClick={()=>move(i,1)} title="Ниже">↓</button>{" "}
+                  <button className="btn danger sm" onClick={()=>delP(i)}>{I.trash}</button>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        </div>
+        <div className="hint" style={{margin:"12px 2px 16px"}}>
+          «Вес» — относительный шанс: сектор с весом 20 выпадает в 4 раза чаще, чем с весом 5. Сколько это в процентах, видно в колонке «Шанс».
+          «Пустой» сектор ничего не даёт, такой выигрыш не попадёт в список ниже. Секторы идут по кругу в том же порядке, что в таблице.
+        </div>
+        <div style={{display:"flex",gap:10}}>
+          <button className="btn ghost" onClick={addP}>{I.plus}Добавить приз</button>
+          <div style={{flex:1}}></div>
+          <button className="btn gold" onClick={save}>{I.check}Сохранить</button>
+        </div>
+      </div>}
+
+      <div className="head" style={{marginBottom:14}}><div><h1 style={{fontSize:20}}>Выигрыши</h1><div className="sub">Ждут выдачи: {waitN}</div></div></div>
+      <div className="selbar">
+        <div className="seg">
+          <button className={filter==="wait"?"on":""} onClick={()=>setFilter("wait")}>Не выданы</button>
+          <button className={filter==="used"?"on":""} onClick={()=>setFilter("used")}>Выданы</button>
+          <button className={filter==="all"?"on":""} onClick={()=>setFilter("all")}>Все</button>
+        </div>
+        <input className="inp" style={{maxWidth:240,padding:"9px 12px"}} placeholder="Поиск по нику" value={q} onChange={e=>setQ(e.target.value)}/>
+      </div>
+      <div className="panel">
+        {shown.length ? <table className="tbl">
+          <thead><tr><th>Игрок</th><th>Приз</th><th style={{width:140}}>Когда</th><th style={{width:170}}></th></tr></thead>
+          <tbody>{shown.map(w=>(
+            <tr className="rowh" key={w.pid+w.sid}>
+              <td><Uname p={pById(w.pid)}/></td>
+              <td style={{fontWeight:600}}>{w.icon} {w.label}</td>
+              <td className="muted">{fmtDT(w.ts)}</td>
+              <td style={{textAlign:"right"}}>{w.used
+                ? <span style={{display:"inline-flex",alignItems:"center",gap:10}}><span className="pill-ok" style={{fontSize:13,fontWeight:700}}>Выдан {w.usedAt?fmtDT(w.usedAt):""}</span><button className="btn ghost sm" onClick={()=>setUsed(w,false)}>Отменить</button></span>
+                : <button className="btn gold sm" onClick={()=>setUsed(w,true)}>{I.check}Выдать</button>}</td>
+            </tr>
+          ))}</tbody>
+        </table> : <div className="empty"><div className="s">🎡</div><div style={{marginTop:10}}>{filter==="wait"?"Невыданных призов нет":"Пока пусто"}</div></div>}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Рассылка ----------
+   Сообщение уходит от имени вашего бота каждому игроку, который заходил
+   в приложение через Telegram. Токен бота хранится только на этом устройстве
+   (в браузере), в базу и в код он не попадает. */
+const TG_ERR=(d)=>{
+  const m=((d&&d.description)||"").toLowerCase();
+  if(m.includes("blocked")) return "заблокировал бота";
+  if(m.includes("deactivated")) return "аккаунт удалён";
+  if(m.includes("chat not found")||m.includes("initiate")) return "не запускал бота";
+  if(m.includes("unauthorized")) return "неверный токен";
+  return (d&&d.description)||"нет связи";
+};
+function tgCall(token,method,body){
+  return fetch(`https://api.telegram.org/bot${token}/${method}`,{
+    method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body||{})
+  }).then(r=>r.json()).catch(()=>({ok:false,description:"нет связи с Telegram"}));
+}
+
+function Broadcast({players,toast,user}){
+  const newsRaw=useNode("news",{last:50});
+  const [token,setToken]=useState(()=>lsGet("paradise_bot_token",""));
+  const [bot,setBot]=useState(null);
+  const [appUrl,setAppUrl]=useState(()=>lsGet("paradise_app_url",""));
+  const [btnText,setBtnText]=useState(()=>lsGet("paradise_btn_text","Открыть Paradise"));
+  const [text,setText]=useState("");
+  const [toTg,setToTg]=useState(true);
+  const me=TG&&TG.initDataUnsafe&&TG.initDataUnsafe.user;
+  const [testId,setTestId]=useState(()=>lsGet("paradise_test_id",me?String(me.id):""));
+  const [run,setRun]=useState(null);   // {total,done,ok,fail,errors[],finished}
+  const stopRef=React.useRef(false);
+
+  const recipients=players.filter(p=>/^tg\d+$/.test(p.id||""));
+  const allowed=recipients.filter(p=>p.notify===true).length;
+  const news=asList(newsRaw).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  const tokenOk=/^\d+:[\w-]{30,}$/.test(token.trim());
+
+  React.useEffect(()=>{ lsSet("paradise_bot_token",token.trim()); setBot(null); },[token]);
+  React.useEffect(()=>{ lsSet("paradise_app_url",appUrl.trim()); },[appUrl]);
+  React.useEffect(()=>{ lsSet("paradise_btn_text",btnText); },[btnText]);
+  React.useEffect(()=>{ lsSet("paradise_test_id",testId.trim()); },[testId]);
+
+  const check=()=>tgCall(token.trim(),"getMe").then(d=>{
+    if(d.ok){ setBot(d.result); toast("Бот найден: @"+d.result.username); }
+    else _onError("Проверка бота: "+TG_ERR(d));
+  });
+
+  const markup=()=>{
+    const u=appUrl.trim(); if(!u||!btnText.trim()) return undefined;
+    if(/^https:\/\/t\.me\//i.test(u)) return {inline_keyboard:[[{text:btnText.trim(),url:u}]]};
+    if(/^https:\/\//i.test(u)) return {inline_keyboard:[[{text:btnText.trim(),web_app:{url:u}}]]};
+    return undefined;
+  };
+  const sendOne=async(chatId)=>{
+    const body={chat_id:chatId,text:text.trim(),link_preview_options:{is_disabled:true}};
+    const rm=markup(); if(rm) body.reply_markup=rm;
+    let d=await tgCall(token.trim(),"sendMessage",body);
+    if(!d.ok && d.error_code===429){            // Telegram просит подождать
+      await sleep(((d.parameters&&d.parameters.retry_after)||3)*1000+300);
+      d=await tgCall(token.trim(),"sendMessage",body);
+    }
+    return d;
+  };
+  const sendTest=async()=>{
+    if(!text.trim()) return _onError("Напишите текст сообщения");
+    if(!tokenOk) return _onError("Вставьте токен бота");
+    if(!/^\d+$/.test(testId.trim())) return _onError("Укажите ваш Telegram ID (только цифры)");
+    const d=await sendOne(testId.trim());
+    if(d.ok) toast("Тест отправлен — проверьте Telegram");
+    else _onError("Тест не отправлен: "+TG_ERR(d)+(d.description&&d.description.includes("button")?" (проверьте ссылку на приложение)":""));
+  };
+
+  const sendAll=async()=>{
+    const t=text.trim();
+    if(!t) return _onError("Напишите текст сообщения");
+    if(toTg && !tokenOk) return _onError("Вставьте токен бота или выключите отправку в Telegram");
+    const ask=toTg?`Отправить сообщение ${recipients.length} игрокам в Telegram и показать его в приложении?`:"Опубликовать сообщение в приложении (без отправки в Telegram)?";
+    if(!confirm(ask)) return;
+    /* 1. сохраняем в базе — так сообщение появится в ленте «Новости клуба» в приложении */
+    let ref=null;
+    if(FB_ON){
+      ref=_db.ref("news").push();
+      try{ await ref.set({text:t,ts:firebase.database.ServerValue.TIMESTAMP,by:(user&&user.email)||"",total:toTg?recipients.length:0,tg:toTg}); }
+      catch(e){ try{_fail("Публикация новости")(e);}catch(_){} return; }
+    }
+    if(!toTg){ setText(""); toast("Опубликовано в приложении"); return; }
+    /* 2. рассылаем по одному, ~20 сообщений в секунду — в пределах лимитов Telegram */
+    stopRef.current=false;
+    const st={total:recipients.length,done:0,ok:0,fail:0,errors:[],finished:false};
+    setRun({...st});
+    for(const p of recipients){
+      if(stopRef.current) break;
+      const d=await sendOne(p.id.slice(2));
+      st.done++; if(d.ok) st.ok++; else { st.fail++; st.errors.push({name:p.username||p.id,why:TG_ERR(d)}); if(d.error_code===401){ st.errors.push({name:"—",why:"Рассылка остановлена: неверный токен"}); break; } }
+      setRun({...st});
+      await sleep(50);
+    }
+    st.finished=true; setRun({...st});
+    if(ref) ref.update({sent:st.ok,failed:st.fail}).catch(()=>{});
+    setText("");
+    toast(`Готово: доставлено ${st.ok} из ${st.total}`);
+  };
+  const delNews=(n)=>{ if(!confirm("Удалить это сообщение из ленты приложения? В Telegram оно останется.")) return; _db.ref("news/"+n.id).remove().then(()=>toast("Удалено")).catch(_fail("Удаление новости")); };
+  const busy=run&&!run.finished;
+
+  return (
+    <div>
+      <div className="head"><div><h1>Рассылка</h1><div className="sub">Сообщение всем игрокам: в Telegram от бота и в ленту приложения</div></div></div>
+      <div className="grid-bc">
+        <div className="panel" style={{padding:20}}>
+          <div className="field"><label>Текст сообщения</label>
+            <textarea className="inp" rows={7} maxLength={4000} value={text} onChange={e=>setText(e.target.value)}
+              placeholder={"Например:\nВ субботу в 19:00 — турнир Mystery Bounty! Запись уже открыта в приложении 🔥"} style={{resize:"vertical",lineHeight:1.5}}/>
+            <div className="hint" style={{marginTop:6,textAlign:"right"}}>{text.length} / 4000</div>
+          </div>
+          <label style={{display:"flex",alignItems:"center",gap:10,fontWeight:600,fontSize:14,cursor:"pointer",marginBottom:16}}>
+            <div className={"togg"+(toTg?" on":"")} onClick={()=>setToTg(!toTg)}></div>
+            Отправить в Telegram ({recipients.length} игроков)
+          </label>
+          <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
+            {toTg && <button className="btn ghost" disabled={busy} onClick={sendTest}>Отправить тест себе</button>}
+            <div style={{flex:1}}></div>
+            <button className="btn gold" disabled={busy||!text.trim()} onClick={sendAll}>{I.check}{toTg?"Отправить всем":"Опубликовать"}</button>
+          </div>
+          {run && <div style={{marginTop:18}}>
+            <div className="bc-bar"><div style={{width:(run.total?run.done/run.total*100:100)+"%"}}></div></div>
+            <div style={{display:"flex",gap:16,fontSize:13.5,marginTop:9,alignItems:"center"}}>
+              <span>{run.done} / {run.total}</span>
+              <span className="pill-ok">✓ доставлено {run.ok}</span>
+              <span style={{color:"var(--red)"}}>✕ не дошло {run.fail}</span>
+              {busy && <button className="btn danger sm" style={{marginLeft:"auto"}} onClick={()=>{stopRef.current=true;}}>Остановить</button>}
+            </div>
+            {run.finished && run.errors.length>0 && <details style={{marginTop:10,fontSize:13,color:"var(--muted)"}}>
+              <summary style={{cursor:"pointer"}}>Кому не дошло ({run.errors.length})</summary>
+              <div style={{maxHeight:180,overflowY:"auto",marginTop:8}}>{run.errors.map((e,i)=><div key={i} style={{padding:"4px 0",borderBottom:"1px solid var(--line)"}}>{e.name} — {e.why}</div>)}</div>
+              <div className="hint" style={{marginTop:8}}>«Не запускал бота» — игрок открывал приложение, но не дал боту права писать. Как только он снова откроет приложение и нажмёт «Включить» в блоке новостей, сообщения начнут доходить.</div>
+            </details>}
+          </div>}
+        </div>
+
+        <div className="panel" style={{padding:20}}>
+          <div style={{fontWeight:700,fontSize:15,marginBottom:14}}>Настройки бота</div>
+          <div className="field"><label>Токен бота (от @BotFather)</label>
+            <div style={{display:"flex",gap:8}}>
+              <input className="inp" type="password" autoComplete="off" value={token} onChange={e=>setToken(e.target.value)} placeholder="123456789:AA…"/>
+              <button className="btn ghost sm" disabled={!tokenOk} onClick={check}>Проверить</button>
+            </div>
+            <div className="hint" style={{marginTop:6}}>{bot?<span className="pill-ok">Бот @{bot.username} подключён</span>:"Хранится только в этом браузере. В базу и в код не попадает."}</div>
+          </div>
+          <div className="field"><label>Ваш Telegram ID (для теста)</label>
+            <input className="inp" value={testId} onChange={e=>setTestId(e.target.value.replace(/\D/g,""))} placeholder="Например, 123456789"/>
+            <div className="hint" style={{marginTop:6}}>Узнать ID можно у бота @userinfobot. Сначала нажмите /start в своём боте.</div>
+          </div>
+          <div className="field"><label>Кнопка под сообщением (необязательно)</label>
+            <input className="inp" value={btnText} onChange={e=>setBtnText(e.target.value)} placeholder="Текст кнопки" style={{marginBottom:8}}/>
+            <input className="inp" value={appUrl} onChange={e=>setAppUrl(e.target.value)} placeholder="https://t.me/ваш_бот/app или https://…/index.html"/>
+            <div className="hint" style={{marginTop:6}}>Ссылка на мини-приложение. Пусто — сообщение уйдёт без кнопки.</div>
+          </div>
+          <div className="hint" style={{borderTop:"1px solid var(--line)",paddingTop:12}}>
+            Игроков в базе из Telegram: <b style={{color:"var(--txt)"}}>{recipients.length}</b>, из них разрешили сообщения в приложении: <b style={{color:"var(--txt)"}}>{allowed}</b>.
+            Остальным сообщение дойдёт, если они хоть раз нажимали /start в боте.
+          </div>
+        </div>
+      </div>
+
+      <div className="seat-title">Отправленные сообщения</div>
+      <div className="panel">
+        {news.length ? <table className="tbl">
+          <thead><tr><th>Сообщение</th><th style={{width:140}}>Когда</th><th style={{width:150}}>Доставлено</th><th style={{width:60}}></th></tr></thead>
+          <tbody>{news.map(n=>(
+            <tr className="rowh" key={n.id}>
+              <td style={{whiteSpace:"pre-wrap",wordBreak:"break-word",maxWidth:480}}>{n.text}</td>
+              <td className="muted">{fmtDT(n.ts)}</td>
+              <td className="mono" style={{fontSize:13}}>{n.tg===false?<span className="muted">только в приложении</span>:n.sent!=null?<span><span className="pill-ok">{n.sent}</span> / {n.total}</span>:<span className="muted">—</span>}</td>
+              <td style={{textAlign:"right"}}><button className="btn danger sm" onClick={()=>delNews(n)}>{I.trash}</button></td>
+            </tr>
+          ))}</tbody>
+        </table> : <div className="empty"><div className="s">✉</div><div style={{marginTop:10}}>Сообщений пока не было</div></div>}
+      </div>
+    </div>
+  );
+}
+
 /* Firebase умеет входить только по почте. Чтобы организатору не пришлось
    помнить адрес, короткий логин достраиваем до почты сами:
    «Admin» -> «admin@paradise.club». Полную почту тоже можно ввести. */
@@ -1444,6 +1807,8 @@ function App({user}){
     {k:"regs",l:"Записи",i:I.list},
     {k:"results",l:"Результаты",i:I.chart},
     {k:"players",l:"Игроки",i:I.users},
+    {k:"wheel",l:"Колесо",i:I.wheel},
+    {k:"news",l:"Рассылка",i:I.send},
   ];
   return (
     <div className="layout">
@@ -1483,6 +1848,8 @@ function App({user}){
         {page==="regs" && <Registrations tours={tours} saveTour={saveTour} players={players} toast={showToast}/>}
         {page==="results" && <Results tours={tours} saveTour={saveTour} savePlayer={savePlayer} players={players} toast={showToast}/>}
         {page==="players" && <Players players={players} savePlayer={savePlayer} delPlayer={delPlayer} toast={showToast}/>}
+        {page==="wheel" && <WheelAdmin players={players} toast={showToast}/>}
+        {page==="news" && <Broadcast players={players} toast={showToast} user={user}/>}
       </main>
       {toast && <div className="toast">{I.check}{toast}</div>}
     </div>
